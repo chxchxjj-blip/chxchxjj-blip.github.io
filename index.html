@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เหล่ากงมินิซีรี่ย์</title>
+<meta name="description" content="เลือกซีรี่ย์เรื่องโปรด อ่านเรื่องย่อ แล้วมาคุยกันที่ LINE @377qykrk">
+<meta property="og:title" content="เหล่ากงมินิซีรี่ย์">
+<meta property="og:description" content="เลือกซีรี่ย์เรื่องโปรด อ่านเรื่องย่อ แล้วมาคุยกันที่ LINE @377qykrk">
+<meta property="og:image" content="featured-share.png">
+<link rel="icon" href="paw.svg">
+<link rel="stylesheet" href="font.css">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--gold:#ffbe49;--bg:#101013;--panel:#1b1b20;--line:#34343b;--muted:#acaab4;--ink:#faf9fa}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.56 'Noto Sans Thai',Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit;border:none;background:none;padding:0}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+h1,h2,p{margin:0;overflow-wrap:anywhere}
+img{display:block;max-width:100%}
+a{color:var(--gold)}
+.wrap{width:min(92%,1392px);margin-inline:auto}
+header{border-bottom:1px solid #ffffff10;background:#111114;position:sticky;top:0;z-index:5}
+.bar{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap;padding:10px 0}
+.brand{display:flex;align-items:center;font:800 24px/1 'Noto Sans Thai',Arial,sans-serif;letter-spacing:-.5px;margin-right:auto}
+.brand img{width:36px;margin-right:10px;border-radius:50%}
+.brand b{color:var(--gold);font-weight:800}
+.search{display:flex;align-items:center;gap:8px;height:43px;padding:0 13px;width:min(100%,320px);background:var(--panel);border:1px solid var(--line);border-radius:11px;color:var(--muted)}
+.search:focus-within{border-color:var(--gold)}
+.search input{width:100%;outline:0;color:#fff}
+.line{display:inline-flex;align-items:center;min-height:43px;padding:0 18px;border-radius:11px;background:var(--gold);color:#23190c;font-weight:700;text-decoration:none;white-space:nowrap}
+main{padding:24px 0 72px}
+.hero{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:34px}
+.hero button{position:relative;border-radius:20px;overflow:hidden;height:clamp(200px,26vw,340px);text-align:left;background:var(--panel)}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.hero span{position:absolute;inset:auto 0 0;padding:60px 16px 16px;background:linear-gradient(transparent,#000d);font-weight:700;font-size:18px;line-height:1.35}
+.hero small{display:block;color:var(--gold);font-size:13px;font-weight:600}
+.count{color:var(--muted);margin:0 0 14px;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.card{text-align:left;display:flex;flex-direction:column;gap:8px}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:14px;background:var(--panel);transition:transform .16s}
+.card:hover img{transform:translateY(-3px)}
+.card b{font-size:15px;line-height:1.4;font-weight:600}
+.card small{color:var(--muted);font-size:13px}
+.empty{color:var(--muted);padding:40px 0;text-align:center}
+dialog{border:0;padding:0;background:transparent;color:inherit;max-width:min(94vw,820px);width:100%}
+dialog::backdrop{background:#000b}
+.pane{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;display:grid;grid-template-columns:240px 1fr;gap:22px}
+.pane img{width:100%;border-radius:14px;aspect-ratio:3/4;object-fit:cover}
+.pane h2{font-size:22px;line-height:1.35;margin:0 34px 8px 0}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.tags span{background:#ffffff12;border-radius:20px;padding:2px 11px;font-size:13px;color:var(--muted)}
+.pane p{color:#e6e4ea;line-height:1.75}
+.pane .line{margin-top:18px}
+.close{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:10px;font-size:22px;color:var(--muted)}
+.close:hover{color:#fff;background:#ffffff12}
+footer{color:var(--muted);font-size:13px;text-align:center;padding:30px 0 40px;border-top:1px solid #ffffff10}
+@media (max-width:640px){
+ .hero{grid-template-columns:repeat(3,1fr);gap:8px}.hero span{font-size:12px;padding:40px 8px 8px}.hero small{font-size:10px}
+ .grid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:16px 10px}.card b{font-size:13px}
+ .pane{grid-template-columns:1fr;padding:18px}.pane img{width:55%;margin:auto}
+ .search{width:100%;order:3}
+}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="brand" href="./" style="color:inherit;text-decoration:none"><img src="kitten.png" alt=""><span>เหล่ากง<b>มินิซีรี่ย์</b></span></a>
+ <label class="search"><span aria-hidden="true">🔍</span><input id="q" type="search" placeholder="ค้นหาชื่อเรื่องหรือเรื่องย่อ" aria-label="ค้นหา"></label>
+ <a class="line" href="https://line.me/R/ti/p/%40377qykrk" target="_blank" rel="noopener">คุยกันที่ LINE</a>
+</div></header>
+<main class="wrap">
+ <section class="hero" id="hero" aria-label="เรื่องล่าสุด"></section>
+ <p class="count" id="count"></p>
+ <section class="grid" id="grid"></section>
+</main>
+<footer>เหล่ากงมินิซีรี่ย์ · LINE @377qykrk</footer>
+<dialog id="dlg"><div class="pane"><button class="close" aria-label="ปิด" onclick="dlg.close()">×</button><img id="dImg" alt=""><div><h2 id="dTitle"></h2><div class="tags" id="dTags"></div><p id="dText"></p><a class="line" href="https://line.me/R/ti/p/%40377qykrk" target="_blank" rel="noopener">ขอดูเรื่องนี้ใน LINE</a></div></div></dialog>
+<script>
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let all=[];
+const tags=s=>[s.genre,s.episodes?s.episodes+' ตอน':'',s.voice].filter(Boolean);
+function open(id){const s=all.find(x=>x.id===id);if(!s)return;$('dImg').src=s.cover;$('dTitle').textContent=s.title;$('dTags').innerHTML=tags(s).map(t=>'<span>'+esc(t)+'</span>').join('');$('dText').textContent=s.synopsis;$('dlg').showModal();history.replaceState(null,'','#'+id)}
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname));
+function card(s){return '<button class="card" data-id="'+esc(s.id)+'"><img loading="lazy" src="'+esc(s.cover)+'" alt=""><b>'+esc(s.title)+'</b><small>'+esc(tags(s).join(' · '))+'</small></button>'}
+function render(){
+ const q=$('q').value.trim().toLowerCase();
+ const list=q?all.filter(s=>(s.title+' '+s.synopsis).toLowerCase().includes(q)):all;
+ $('hero').style.display=q?'none':'';
+ $('count').textContent=q?'พบ '+list.length+' เรื่อง':'ทั้งหมด '+all.length+' เรื่อง เรียงจากล่าสุด';
+ $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">ไม่พบเรื่องที่ค้นหา</p>';
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
+$('q').addEventListener('input',render);
+fetch('series.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
+ all=d;
+ $('hero').innerHTML=all.slice(0,3).map(s=>'<button data-id="'+esc(s.id)+'"><img src="'+esc(s.cover)+'" alt=""><span><small>มาใหม่</small>'+esc(s.title)+'</span></button>').join('');
+ render(); if(location.hash)open(decodeURIComponent(location.hash.slice(1)));
+}).catch(()=>{$('count').textContent='โหลดรายการไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง'});
+</script>
+</body>
+</html>
