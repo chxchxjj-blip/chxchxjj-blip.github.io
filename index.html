@@ -45,6 +45,9 @@ main{padding:24px 0 72px}
 .card:hover img{transform:translateY(-3px)}
 .card b{font-size:15px;line-height:1.4;font-weight:600}
 .card small{color:var(--muted);font-size:13px}
+.card{position:relative}.badge{position:absolute;top:8px;left:8px;background:#ff4d6d;color:#fff;font-size:12px;font-weight:700;padding:2px 9px;border-radius:20px;box-shadow:0 2px 6px #0006}
+.updated{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;background:#ff4d6d1f;border:1px solid #ff4d6d55;border-radius:12px;padding:10px 14px;margin:0 0 18px;font-size:15px}
+.updated b{color:#ff8aa0}.updated button{color:var(--gold);font-weight:700;text-decoration:underline}
 .empty{color:var(--muted);padding:40px 0;text-align:center}
 dialog{border:0;padding:0;background:transparent;color:inherit;max-width:min(94vw,820px);width:100%}
 dialog::backdrop{background:#000b}
@@ -79,6 +82,7 @@ html.notline body>*:not(#lineOnly){display:none!important}html.notline #lineOnly
 </div></header>
 <main class="wrap">
  <section class="hero" id="hero" aria-label="เรื่องล่าสุด"></section>
+ <div class="updated" id="updated" hidden></div>
  <p class="count" id="count"></p>
  <section class="grid" id="grid"></section>
 </main>
@@ -91,12 +95,15 @@ const tags=s=>[s.genre,s.episodes?s.episodes+' ตอน':'',s.voice].filter(Boo
 function open(id){const s=all.find(x=>x.id===id);if(!s)return;$('dImg').src=s.cover;$('dTitle').textContent=s.title;$('dTags').innerHTML=tags(s).map(t=>'<span>'+esc(t)+'</span>').join('');$('dText').textContent=s.synopsis;$('dLine').href='https://line.me/R/oaMessage/%40377qykrk/?'+encodeURIComponent('ขอดูเรื่อง '+s.title);$('dlg').showModal();history.replaceState(null,'','#'+id)}
 $('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
 $('dlg').addEventListener('close',()=>history.replaceState(null,'',location.pathname));
-function card(s){return '<button class="card" data-id="'+esc(s.id)+'"><img loading="lazy" src="'+esc(s.cover)+'" alt=""><b>'+esc(s.title)+'</b><small>'+esc(tags(s).join(' · '))+'</small></button>'}
+const START=Date.parse('2026-12-17T00:00:00+07:00'),isNew=s=>s.added>=Math.max(START,Date.now()-7*864e5);
+let onlyNew=false;
+function card(s){return '<button class="card" data-id="'+esc(s.id)+'">'+(isNew(s)?'<span class="badge">ใหม่</span>':'')+'<img loading="lazy" src="'+esc(s.cover)+'" alt=""><b>'+esc(s.title)+'</b><small>'+esc(tags(s).join(' · '))+'</small></button>'}
 function render(){
  const q=$('q').value.trim().toLowerCase();
- const list=q?all.filter(s=>(s.title+' '+s.synopsis).toLowerCase().includes(q)):all;
+ let list=q?all.filter(s=>(s.title+' '+s.synopsis).toLowerCase().includes(q)):all;
+ if(onlyNew)list=list.filter(isNew);
  $('hero').style.display=q?'none':'';
- $('count').textContent=q?'พบ '+list.length+' เรื่อง':'ทั้งหมด '+all.length+' เรื่อง เรียงจากล่าสุด';
+ $('count').textContent=onlyNew?'เรื่องใหม่ '+list.length+' เรื่อง':q?'พบ '+list.length+' เรื่อง':'ทั้งหมด '+all.length+' เรื่อง เรียงจากล่าสุด';
  $('grid').innerHTML=list.length?list.map(card).join(''):'<p class="empty">ไม่พบเรื่องที่ค้นหา</p>';
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(b)open(b.dataset.id)});
@@ -105,6 +112,10 @@ $('dLine').addEventListener('click',()=>{const t=$('dTitle').textContent;try{nav
 fetch('series.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{
  all=d;
  $('hero').innerHTML=all.slice(0,3).map(s=>'<button data-id="'+esc(s.id)+'"><img src="'+esc(s.cover)+'" alt=""><span><small>มาใหม่</small>'+esc(s.title)+'</span></button>').join('');
+ const fresh=all.filter(isNew),last=Math.max(...all.map(s=>s.added));
+ const when=new Date(last).toLocaleDateString('th-TH',{day:'numeric',month:'short',year:'numeric'})+' '+new Date(last).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit'})+' น.';
+ $('updated').hidden=false;$('updated').innerHTML='🆕 <span>อัปเดตล่าสุด <b>'+esc(when)+'</b></span>'+(fresh.length?'<span>มีเรื่องใหม่ <b>'+fresh.length+'</b> เรื่อง</span><button id="newBtn">ดูเฉพาะเรื่องใหม่</button>':'');
+ const nb=$('newBtn');if(nb)nb.onclick=()=>{onlyNew=!onlyNew;nb.textContent=onlyNew?'ดูทั้งหมด':'ดูเฉพาะเรื่องใหม่';render()};
  render(); if(location.hash)open(decodeURIComponent(location.hash.slice(1)));
 }).catch(()=>{$('count').textContent='โหลดรายการไม่สำเร็จ ลองรีเฟรชหน้าอีกครั้ง'});
 </script>
