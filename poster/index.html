@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="th"><meta charset=utf-8><meta name="viewport" content="width=device-width, initial-scale=1"><title>ห้องทำปก • เหล่ากง</title><meta name="robots" content="noindex,nofollow,noimageindex,noarchive">
-<style>#gate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px}html.locked body>*:not(#gate){display:none!important}html.locked #gate{display:flex}#gate form{width:min(360px,100%);background:#fff;border-radius:20px;padding:28px;box-shadow:0 8px 30px #0002}#gate h2{margin:0 0 6px}#gate input[type=password]{width:100%;margin:14px 0 8px}#gate button{width:100%;margin-top:14px;background:#762443;color:#fff}#gate output{display:block;color:#a3143c;margin-top:10px;min-height:1.5em}#lock{margin-left:12px;font:inherit;background:none;border:1px solid #fff6;color:inherit;border-radius:99px;padding:4px 12px;width:auto}</style><script>document.documentElement.classList.add('locked')</script>
+<style>#gate{display:none;min-height:100vh;align-items:center;justify-content:center;padding:24px}html.locked body>*:not(#gate){display:none!important}html.locked #gate{display:flex}#gate form{width:min(360px,100%);background:#fff;border-radius:20px;padding:28px;box-shadow:0 8px 30px #0002}#gate h2{margin:0 0 6px}#gate #pass{width:100%;margin:14px 0 8px}#gate button{width:100%;margin-top:14px;background:#762443;color:#fff}#gate output{display:block;color:#a3143c;margin-top:10px;min-height:1.5em}#lock{margin-left:12px;font:inherit;background:none;border:1px solid #fff6;color:inherit;border-radius:99px;padding:4px 12px;width:auto}</style><script>document.documentElement.classList.add('locked')</script>
 <style>
 /* thai */
 @font-face {
@@ -157,7 +157,7 @@ html{color-scheme:light}input[type=search]{font-size:16px}
 #full img{flex:1;min-height:0;width:auto;max-width:100%;aspect-ratio:auto;background:none}#full button{max-width:320px;color:#322332}
 @media(max-width:760px){header{padding:12px 16px}#status{margin-left:0}#list{max-height:38vh}main>section{padding:16px}#bar{margin:8px -16px -16px;border-radius:0 0 22px 22px}}
 </style>
-<div id=gate><form><h2>ห้องทำปก</h2><p>ใส่รหัสผ่านเพื่อเปิดใช้งาน</p><input type=text name=username value="ห้องทำปก" autocomplete=username hidden><input type=password id=pass autocomplete=current-password aria-label="รหัสผ่าน" required><label><input type=checkbox id=keep checked> จำไว้ในเครื่องนี้</label><button>เปิดห้องทำปก</button><output id=gateMsg></output></form></div><header>✦ เหล่ากงมินิซีรี่ย์ <span>ห้องทำปก</span><small id=status>กำลังโหลดคลัง</small><button id=lock>ล็อก</button></header>
+<div id=gate><form><h2>ห้องทำปก</h2><p>ใส่รหัสผ่านเพื่อเปิดใช้งาน</p><input type=text name=username value="ห้องทำปก" autocomplete=username hidden><input type=password id=pass autocomplete=current-password aria-label="รหัสผ่าน" required><label><input type=checkbox id=show> แสดงรหัสผ่าน</label><label><input type=checkbox id=keep checked> จำไว้ในเครื่องนี้</label><button>เปิดห้องทำปก</button><output id=gateMsg></output></form></div><header>✦ เหล่ากงมินิซีรี่ย์ <span>ห้องทำปก</span><small id=status>กำลังโหลดคลัง</small><button id=lock>ล็อก</button></header>
 <main><section><h2>เลือกซีรีส์　<small id=count>กำลังโหลดคลัง…</small></h2>
 <input type=search id=q placeholder="ค้นหาชื่อเรื่อง หรือวางลิงก์จากเว็บเหล่ากง" aria-label="ค้นหาซีรีส์">
 <label><input type=checkbox id=onlyHD> เฉพาะปกขนาด 900 × 1200 px ขึ้นไป</label><div id=list></div></section>
@@ -188,6 +188,10 @@ async function file(path){
  const b=new Uint8Array(await r.arrayBuffer())
  return new Blob([await crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12),additionalData:new TextEncoder().encode(path)},dataKey,b.subarray(12))])
 }
+// Forgive a stray space, and capitals or missing dashes in a password made by the random button.
+const forms=p=>{const t=p.trim(),r=t.toLowerCase().replace(/[^a-z0-9]/g,'');return [...new Set([p,t,r.length===16?r.match(/.{4}/g).join('-'):t])]}
+async function unlock(p){let err;for(const f of forms(p))try{return await unwrap(f)}catch(x){if(x.name!=='OperationError')throw x;err=x}throw err}
+$('show').onchange=()=>{$('pass').type=$('show').checked?'text':'password'}
 async function unwrap(pass){
  const r=await fetch('key.json',{cache:'no-cache'});if(!r.ok)throw Error('nokey')
  const k=await r.json(),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pass.normalize('NFC')),'PBKDF2',false,['deriveKey'])
@@ -197,8 +201,8 @@ async function unwrap(pass){
 const KEEP='poster-key'
 async function open(raw){dataKey=await useKey(raw);await file('check');document.documentElement.classList.remove('locked');boot()}
 $('gate').querySelector('form').onsubmit=async e=>{
- e.preventDefault();const m=$('gateMsg');m.textContent='กำลังเปิด…'
- let raw;try{raw=await unwrap($('pass').value)}catch(x){m.textContent=x.message==='nokey'?'ยังไม่ได้ตั้งรหัสผ่าน (ไม่พบ key.json)':x.name==='OperationError'?'รหัสผ่านไม่ถูกต้อง':'เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่';return}
+ e.preventDefault();const m=$('gateMsg');if($('pass').value.trim().startsWith('{')){m.textContent='นี่คือโค้ดล็อก ให้ใส่รหัสผ่านที่ตั้งไว้แทน';return};m.textContent='กำลังเปิด…'
+ let raw;try{raw=await unlock($('pass').value)}catch(x){m.textContent=x.message==='nokey'?'ยังไม่ได้ตั้งรหัสผ่าน (ไม่พบ key.json)':x.name==='OperationError'?'รหัสผ่านไม่ถูกต้อง ติ๊ก "แสดงรหัสผ่าน" แล้วดูว่าแป้นพิมพ์เป็นภาษาไทยอยู่หรือเปล่า':'เปิดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่';return}
  try{await open(raw)}catch{m.textContent='เปิดไม่สำเร็จ ลองใหม่อีกครั้ง';return}
  if($('keep').checked)try{localStorage.setItem(KEEP,btoa(String.fromCharCode(...raw)))}catch{}
  $('pass').value='';m.textContent=''
