@@ -526,6 +526,8 @@ function trim(t){
 function merge(live,extra){
  return live.map(s=>{
   const e=extra[s.id];if(e&&(e.synopsis===s.synopsis||!s.synopsis?.trim()))return {...s,...e,title:s.title}
+  // the shop reworded the full synopsis: the proofread short one still fits
+  if(e?.short)return {...s,...e,title:s.title,synopsis:s.synopsis,words:''}
   const short=trim(s.synopsis||'');return {...s,i:e?.i,size:e?.size,from:e?.from,tb:e?e.tb:1250,short,words:'',shortWords:''}
  })
 }
